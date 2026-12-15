@@ -1,0 +1,14 @@
+# Netlify builds the aconite (love-words-flower) from this repo: no settings needed in the Netlify UI.
+[build]
+  base = "love-words-flower"
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# Vite fingerprints everything in /assets (JS, fonts), so it can be cached forever
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

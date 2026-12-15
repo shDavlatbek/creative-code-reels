@@ -1,4 +1,5 @@
-import { useMemo } from 'react'
+import { useMemo, useRef } from 'react'
+import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
 import { solidVertex, solidFragment, glowVertex, glowFragment } from '../shaders/wordShaders'
 
@@ -32,10 +33,17 @@ export default function TypographyFlower({ atlas, flower, uniforms }) {
     ]
   }, [uniforms, atlas])
 
+  // the glow pass only matters while sentences are travelling: skip it once every one has landed
+  const glowRef = useRef()
+  useFrame(() => {
+    const u = uniforms
+    if (glowRef.current) glowRef.current.visible = u.uAssemble.value < 1 || u.uLeaf.value < 1 || u.uGrow.value < 1
+  })
+
   return (
     <group>
       <mesh geometry={geometry} material={solid} frustumCulled={false} renderOrder={1} />
-      <mesh geometry={geometry} material={glow} frustumCulled={false} renderOrder={2} />
+      <mesh ref={glowRef} geometry={geometry} material={glow} frustumCulled={false} renderOrder={2} />
     </group>
   )
 }

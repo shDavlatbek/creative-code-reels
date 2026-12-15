@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import * as THREE from 'three'
 
-/** Fine, slow, warm dust in the air — light motes only, never words. */
+/** Fine, slow, cool dust in the air — light motes only, never words. */
 export default function ParticleSystem({ uniforms, count = 700 }) {
   const [geometry, material] = useMemo(() => {
     const pos = new Float32Array(count * 3), seed = new Float32Array(count)
@@ -34,7 +34,7 @@ export default function ParticleSystem({ uniforms, count = 700 }) {
         void main() {
           float d = length(gl_PointCoord - 0.5);
           float a = smoothstep(0.5, 0.0, d) * vA * 0.5;
-          vec3 c = mix(vec3(1.0, 0.72, 0.82), vec3(1.0, 0.86, 0.62), vS);
+          vec3 c = mix(vec3(0.72, 0.7, 1.0), vec3(0.86, 0.9, 1.0), vS);
           gl_FragColor = vec4(c * a, 1.0);
         }`,
     })

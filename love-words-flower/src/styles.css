@@ -1,2 +1,5 @@
-html, body, #root { margin: 0; height: 100%; background: #050205; overflow: hidden; }
+html, body, #root { margin: 0; height: 100%; background: #04030a; overflow: hidden; }
+/* phones: follow the visible viewport (address bar), no pull-to-refresh, bounce, tap flash or text selection */
+@supports (height: 100dvh) { html, body, #root { height: 100dvh; } }
+html, body { overscroll-behavior: none; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
 canvas { display: block; touch-action: none; }

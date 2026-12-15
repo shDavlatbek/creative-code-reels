@@ -6,7 +6,7 @@ Many of you asked for the code after copying it from the PDF didn't work (PDFs a
 
 ## 🌹 The language of love — [love-words-flower](./love-words-flower)
 
-A peony-rose made entirely of sentences that mean "I love you" in 117 languages, each in its own script. About 23,000 sentences gather out of the dark, form a bud, rise on a growing stem and bloom above a glossy black mirror. React Three Fiber + custom GLSL shaders, no images or 3D models.
+An aconite (monkshood) made entirely of sentences that mean "I love you" in 117 languages, each in its own script. About 7,000 sentences gather out of the dark into a spike of buds on a growing stem with deeply cut leaves, and the hooded blue-violet flowers open from the bottom of the spike to the top above a glossy black mirror. React Three Fiber + custom GLSL shaders, no images or 3D models. Tuned for both phones and PCs.
 
 ### Run it
 1. Install [Node.js](https://nodejs.org) 18 or newer.
@@ -16,7 +16,7 @@ A peony-rose made entirely of sentences that mean "I love you" in 117 languages,
    npm install
    npm run dev
    ```
-4. Open the link it prints (usually http://localhost:5173). Drag to rotate the flower, scroll to zoom.
+4. Open the link it prints (usually http://localhost:5173). Drag to rotate the flower, scroll to zoom, right-drag or arrow keys to move along it. On a phone: one finger rotates, pinch zooms, two fingers move.
 
 No setup at all? Double-click `love-words-flower/love-flower-standalone.html`.
 

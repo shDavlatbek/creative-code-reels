@@ -38,9 +38,9 @@ const vertex = /* glsl */ `
     if (comp < 0.5) {                    // stem: sentences arrive just behind the growing tip
       local = clamp((uGrow * 1.07 - iFrom.w) / 0.07, 0.0, 1.0);
       uo = 1.0;
-    } else if (comp < 1.5) {             // leaves
-      local = clamp((uLeaf - iFrom.w * 0.72) / 0.28, 0.0, 1.0);
-      uo = smoothstep(0.0, 1.0, clamp((uLeafOpen - iMeta.y * 0.6) / 0.4, 0.0, 1.0));
+    } else if (comp < 1.5) {             // leaves: each gathers as the stem tip passes it, then unfolds
+      local = clamp((uLeaf - iFrom.w * 0.85) / 0.15, 0.0, 1.0);
+      uo = smoothstep(0.0, 1.0, clamp((uLeafOpen - iMeta.y * 0.75) / 0.25, 0.0, 1.0));
     } else {                             // centre, petals, sepals
       local = clamp((uAssemble - iFrom.w * 0.94) / 0.06, 0.0, 1.0);
       uo = comp < 2.5 ? 1.0 : smoothstep(0.0, 1.0, clamp((uBloom - iMeta.y) / 0.26, 0.0, 1.0));
@@ -87,14 +87,14 @@ const vertex = /* glsl */ `
     vVis = smoothstep(0.02, 0.45, local);
     vFly = 1.0 - settle;
 
-    // ---- light: soft pink key, champagne rim, low ambient
+    // ---- light: cool key, silver-lilac rim, low ambient
     vec3 V = normalize(cameraPosition - wp);
     vec3 L = normalize(vec3(0.45, 0.85, 0.55));
     float diff = abs(dot(N, L));
     float rim = pow(1.0 - abs(dot(N, V)), 3.0);
     vec3 base = iColor.rgb;
-    vColor = base * (0.28 + 0.8 * diff) * vec3(1.0, 0.95, 0.97)
-           + vec3(1.0, 0.86, 0.62) * rim * 0.12 * (0.3 + dot(base, vec3(0.33)));
+    vColor = base * (0.28 + 0.8 * diff) * vec3(0.96, 0.96, 1.0)
+           + vec3(0.8, 0.82, 1.0) * rim * 0.12 * (0.3 + dot(base, vec3(0.33)));
     if (wp.y < 0.0) vVis = 0.0;
 
     gl_Position = projectionMatrix * viewMatrix * vec4(wp, 1.0);
@@ -127,7 +127,7 @@ export const solidFragment = fragHead + /* glsl */ `
     float th = mix(1.0, 0.42, vVis);
     float cov = smoothstep(th - 0.14, th + 0.14, a);
     if (cov < 0.01) discard;
-    vec3 col = vColor * (1.0 + 0.45 * vFly) + vec3(1.0, 0.9, 0.75) * 0.1 * vFly;
+    vec3 col = vColor * (1.0 + 0.45 * vFly) + vec3(0.82, 0.86, 1.0) * 0.1 * vFly;
     gl_FragColor = vec4(col, cov);
   }
 `

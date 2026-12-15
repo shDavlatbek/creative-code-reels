@@ -1,6 +1,7 @@
 import { useMemo } from 'react'
 import * as THREE from 'three'
 import { MeshReflectorMaterial } from '@react-three/drei'
+import { QUALITY } from '../utils/quality'
 
 // soft noise used to ripple the reflection very slightly, like polished lacquer
 function useNoiseTexture() {
@@ -44,8 +45,8 @@ export default function ReflectiveFloor() {
       <mesh rotation-x={-Math.PI / 2} position-y={0}>
         <planeGeometry args={[400, 400]} />
         <MeshReflectorMaterial
-          resolution={1024}
-          blur={[160, 40]}
+          resolution={QUALITY.mirrorRes}
+          blur={QUALITY.mirrorBlur}
           mixBlur={0.25}
           mixStrength={62}
           mixContrast={1.05}
@@ -55,7 +56,7 @@ export default function ReflectiveFloor() {
           maxDepthThreshold={1.6}
           distortion={0.06}
           distortionMap={noise}
-          color="#1a1418"
+          color="#15141c"
           metalness={0}
           roughness={0.75}
         />

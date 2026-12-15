@@ -8,14 +8,15 @@ import ParticleSystem from './ParticleSystem'
 import CameraController from './CameraController'
 import { createGrowthTimeline } from '../animations/growthTimeline'
 import { STEM } from '../utils/petalCoordinates'
+import { QUALITY } from '../utils/quality'
 
 function Lighting() {
-  // lights for the glossy floor; the sentences carry their own pink key / champagne rim in-shader
+  // lights for the glossy floor; the sentences carry their own cool key / silver-lilac rim in-shader
   return (
     <>
-      <ambientLight intensity={1} color="#ffe6ee" />
-      <pointLight position={[3, 8, 5]} intensity={40} distance={30} color="#ffb3c8" />
-      <spotLight position={[-6, 10, -4]} angle={0.5} penumbra={1} intensity={60} color="#ffe2b8" />
+      <ambientLight intensity={1} color="#e6e4ff" />
+      <pointLight position={[3, 9, 5]} intensity={40} distance={30} color="#b8b0ff" />
+      <spotLight position={[-6, 11, -4]} angle={0.5} penumbra={1} intensity={60} color="#dfe6ff" />
     </>
   )
 }
@@ -52,14 +53,14 @@ export default function Experience({ atlas, flower, playId }) {
 
   return (
     <>
-      <color attach="background" args={['#070306']} />
-      <fogExp2 attach="fog" args={['#070306', 0.03]} />
+      <color attach="background" args={['#05040b']} />
+      <fogExp2 attach="fog" args={['#05040b', 0.03]} />
       <Lighting />
       <TypographyFlower atlas={atlas} flower={flower} uniforms={uniforms} />
-      <ParticleSystem uniforms={uniforms} />
+      <ParticleSystem uniforms={uniforms} count={QUALITY.dust} />
       <ReflectiveFloor />
       <CameraController cam={cam} uniforms={uniforms} free={free} />
-      <EffectComposer multisampling={4}>
+      <EffectComposer multisampling={QUALITY.msaa}>
         <Bloom mipmapBlur luminanceThreshold={0.86} luminanceSmoothing={0.2} intensity={0.35} radius={0.6} />
         <Vignette eskil={false} offset={0.3} darkness={0.6} />
       </EffectComposer>

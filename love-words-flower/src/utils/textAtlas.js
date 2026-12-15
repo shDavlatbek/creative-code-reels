@@ -3,15 +3,16 @@
 // Tamil, Thai, Khmer, Nastaliq Urdu and joined Arabic all render correctly.
 import * as THREE from 'three'
 
-const FONT_PX = 84
-const CELL = 128 // atlas row height (px); every word instance has this aspect basis
-const PAD = 16
 const ATLAS_W = 4096
 
 // per-script optical size tweaks so all languages read at a similar visual size
 const SIZE = { latin: 1.18, greek: 1.06, urdu: 0.78, jp: 0.95, kr: 0.95, sc: 0.95, tc: 0.95, arabic: 1.1, hebrew: 1.05 }
 
-export function buildAtlas(phrases, stacks) {
+// scale < 1 draws smaller glyphs into a smaller texture (phones: less GPU memory)
+export function buildAtlas(phrases, stacks, { scale = 1 } = {}) {
+  const FONT_PX = 84 * scale
+  const CELL = Math.round(128 * scale) // atlas row height (px); every word instance has this aspect basis
+  const PAD = Math.round(16 * scale)
   const canvas = document.createElement('canvas')
   const ctx = canvas.getContext('2d')
   const measured = phrases.map((p) => {
